@@ -2,26 +2,29 @@
 // Functions here throw Error objects with user-facing messages,
 // so components never need to inspect HTTP responses.
 
-const UPLOAD_URL = '/api/upload'
+const TRANSCRIBE_URL = '/api/transcribe'
 
-// Mirrors the backend's AudioUploadResponse model.
-export interface AudioUploadResponse {
-  status: 'validated'
-  filename: string
-  size_bytes: number
+// Mirrors the backend's TranscriptionResponse model.
+export interface TranscriptionResponse {
+  text: string
+  language: string
+  duration_seconds: number
 }
 
 const UNREACHABLE_MESSAGE =
   'Could not reach the server. Make sure the backend is running and try again.'
 
-export async function uploadAudio(file: File): Promise<AudioUploadResponse> {
+// Uploads the recording and waits for the Whisper transcript. No `language`
+// query parameter is sent, so the backend detects the language automatically.
+// Transcription runs on the CPU and can take minutes; fetch has no timeout.
+export async function transcribeAudio(file: File): Promise<TranscriptionResponse> {
   const formData = new FormData()
   // The browser sets the multipart Content-Type (with boundary) automatically.
   formData.append('file', file)
 
   let response: Response
   try {
-    response = await fetch(UPLOAD_URL, { method: 'POST', body: formData })
+    response = await fetch(TRANSCRIBE_URL, { method: 'POST', body: formData })
   } catch {
     // fetch only rejects when no HTTP response was received (network failure).
     throw new Error(UNREACHABLE_MESSAGE)
@@ -32,7 +35,7 @@ export async function uploadAudio(file: File): Promise<AudioUploadResponse> {
   }
 
   try {
-    return (await response.json()) as AudioUploadResponse
+    return (await response.json()) as TranscriptionResponse
   } catch {
     throw new Error('The server returned an unexpected response.')
   }
@@ -69,16 +72,16 @@ async function readDetail(response: Response): Promise<string | null> {
 function fallbackMessage(status: number): string {
   switch (status) {
     case 400:
-      return 'The uploaded file is empty.'
+      return 'The recording could not be processed.'
     case 413:
       return 'The file is too large.'
     case 415:
       return 'Unsupported audio format.'
     case 422:
-      return 'The server could not read the upload request.'
+      return 'The server could not read the transcription request.'
     default:
       return status >= 500
-        ? `The server encountered an error (HTTP ${status}). Please try again.`
-        : `Upload failed (HTTP ${status}).`
+        ? `Transcription failed on the server (HTTP ${status}). Please try again or use a different recording.`
+        : `Transcription failed (HTTP ${status}).`
   }
 }

@@ -5,10 +5,10 @@ import {
   ACCEPTED_FILE_TYPES,
   MAX_FILE_SIZE_MB,
   SUPPORTED_FORMATS_LABEL,
-  formatFileSize,
   getFileExtension,
   validateAudioFile,
 } from '../utils/audioFile'
+import { formatFileSize } from '../utils/format'
 
 interface AudioUploadProps {
   file: File | null

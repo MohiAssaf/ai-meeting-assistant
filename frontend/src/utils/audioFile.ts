@@ -1,6 +1,8 @@
 // Rules for which audio recordings the app accepts, kept separate from the UI.
 // Keep these in sync with the backend's upload limits.
 
+import { formatFileSize } from './format'
+
 const ALLOWED_EXTENSIONS = ['.mp3', '.wav', '.m4a']
 
 export const SUPPORTED_FORMATS_LABEL = 'MP3, WAV, or M4A'
@@ -16,12 +18,6 @@ export const ACCEPTED_FILE_TYPES =
 export function getFileExtension(name: string): string {
   const dot = name.lastIndexOf('.')
   return dot === -1 ? '' : name.slice(dot).toLowerCase()
-}
-
-export function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
 // Returns a user-facing error message, or null if the file is acceptable.
