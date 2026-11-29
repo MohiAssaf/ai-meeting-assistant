@@ -232,40 +232,10 @@ h3 {
   margin-top: 16px;
 }
 
-/* Upload status */
-.upload-status .muted,
-.upload-status .error,
-.success {
+/* Processing status */
+.processing-status .muted,
+.processing-status .error {
   margin: 12px 0 0;
-}
-
-.success {
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: var(--success-soft);
-}
-
-.success-title {
-  color: var(--success);
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.success-details {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 2px 16px;
-  margin: 0;
-  font-size: 0.9rem;
-}
-
-.success-details dt {
-  color: var(--text-muted);
-}
-
-.success-details dd {
-  margin: 0;
-  overflow-wrap: anywhere;
 }
 
 /* Results */
@@ -282,6 +252,34 @@ h3 {
 /* Transcript spans the full width. */
 .result-section:first-child {
   grid-column: 1 / -1;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+}
+
+.details div {
+  display: flex;
+  gap: 6px;
+}
+
+.details dt {
+  color: var(--text-muted);
+}
+
+.details dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.transcript-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
 }
 
 @media (max-width: 600px) {

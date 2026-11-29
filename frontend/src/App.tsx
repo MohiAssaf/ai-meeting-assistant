@@ -1,35 +1,46 @@
 import { useState } from 'react'
-import { uploadAudio } from './api/audio'
+import { transcribeAudio } from './api/audio'
+import type { TranscriptionResponse } from './api/audio'
 import AudioUpload from './components/AudioUpload'
+import ProcessingStatus from './components/ProcessingStatus'
 import ResultSection from './components/ResultSection'
-import UploadStatus from './components/UploadStatus'
-import type { UploadState } from './components/UploadStatus'
+import Transcript from './components/Transcript'
 import './App.css'
 
-const RESULT_SECTIONS = ['Transcript', 'Summary', 'Topics', 'Decisions', 'Action items']
+// Sections without a backend implementation yet; they stay empty.
+const PENDING_SECTIONS = ['Summary', 'Topics', 'Decisions', 'Action items']
+
+// The lifecycle of one transcription request.
+type TranscriptionState =
+  | { status: 'idle' }
+  | { status: 'transcribing' }
+  | { status: 'success'; result: TranscriptionResponse }
+  | { status: 'error'; message: string }
 
 function App() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
-  const [uploadState, setUploadState] = useState<UploadState>({ status: 'idle' })
+  const [transcription, setTranscription] = useState<TranscriptionState>({ status: 'idle' })
 
-  const isUploading = uploadState.status === 'uploading'
+  const isTranscribing = transcription.status === 'transcribing'
+  const transcript = transcription.status === 'success' ? transcription.result : null
+  const error = transcription.status === 'error' ? transcription.message : null
 
   function handleFileChange(file: File | null) {
     setSelectedFile(file)
-    // A previous result or error belongs to the previous file.
-    setUploadState({ status: 'idle' })
+    // A previous transcript or error belongs to the previous file.
+    setTranscription({ status: 'idle' })
   }
 
-  async function handleUpload() {
-    if (!selectedFile || isUploading) return
+  async function handleTranscribe() {
+    if (!selectedFile || isTranscribing) return
 
-    setUploadState({ status: 'uploading' })
+    setTranscription({ status: 'transcribing' })
     try {
-      const result = await uploadAudio(selectedFile)
-      setUploadState({ status: 'success', result })
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Upload failed.'
-      setUploadState({ status: 'error', message })
+      const result = await transcribeAudio(selectedFile)
+      setTranscription({ status: 'success', result })
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Transcription failed.'
+      setTranscription({ status: 'error', message })
     }
   }
 
@@ -49,32 +60,34 @@ function App() {
           <AudioUpload
             file={selectedFile}
             onFileChange={handleFileChange}
-            disabled={isUploading}
+            disabled={isTranscribing}
           />
 
           <div className="process">
             <button
               type="button"
               className="button primary"
-              onClick={handleUpload}
-              disabled={!selectedFile || isUploading}
+              onClick={handleTranscribe}
+              disabled={!selectedFile || isTranscribing}
               aria-describedby="process-hint"
             >
-              {isUploading ? 'Uploading…' : 'Upload recording'}
+              {isTranscribing ? 'Transcribing…' : 'Transcribe recording'}
             </button>
             <p id="process-hint" className="muted">
-              The server currently validates the recording. Transcription and summaries will be
-              added later.
+              Whisper runs locally on the CPU, so longer recordings can take a few minutes.
             </p>
           </div>
 
-          <UploadStatus state={uploadState} />
+          <ProcessingStatus isProcessing={isTranscribing} error={error} />
         </section>
 
         <section aria-labelledby="results-heading">
           <h2 id="results-heading">Results</h2>
           <div className="results-grid">
-            {RESULT_SECTIONS.map((title) => (
+            <ResultSection title="Transcript">
+              {transcript && <Transcript transcript={transcript} />}
+            </ResultSection>
+            {PENDING_SECTIONS.map((title) => (
               <ResultSection key={title} title={title} />
             ))}
           </div>
