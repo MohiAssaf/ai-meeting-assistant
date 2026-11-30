@@ -238,6 +238,10 @@ h3 {
   margin: 12px 0 0;
 }
 
+.error-actions {
+  margin-top: 10px;
+}
+
 /* Results */
 .results-grid {
   display: grid;
@@ -249,8 +253,7 @@ h3 {
   padding: 16px 18px;
 }
 
-/* Transcript spans the full width. */
-.result-section:first-child {
+.result-section.wide {
   grid-column: 1 / -1;
 }
 
@@ -276,10 +279,22 @@ h3 {
   font-weight: 500;
 }
 
-.transcript-text {
+.transcript-text,
+.summary-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.65;
+}
+
+.item-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.item-list li + li {
+  margin-top: 4px;
 }
 
 @media (max-width: 600px) {

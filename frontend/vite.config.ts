@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     // Forward API calls to the FastAPI backend during development,
-    // so the frontend can use relative URLs like /api/upload.
+    // so the frontend can use relative URLs like /api/transcribe.
     proxy: {
       '/api': 'http://127.0.0.1:8000',
     },
