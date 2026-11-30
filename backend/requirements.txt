@@ -3,3 +3,4 @@ uvicorn[standard]
 python-multipart
 faster-whisper
 av==17.1.0
+httpx
