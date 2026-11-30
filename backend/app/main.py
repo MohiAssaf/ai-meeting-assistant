@@ -6,7 +6,7 @@ from app.core.config import FRONTEND_ORIGINS
 from app.routers import audio, health, analysis
 
 app = FastAPI(
-    title="AI Meeting Assistant API",
+    title="AI Audio Transcription & Summarization API",
     version="0.1.0",
 )
 
