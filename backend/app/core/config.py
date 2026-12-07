@@ -1,13 +1,23 @@
-ALLOWED_AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a"}
+from pathlib import Path
 
-MAX_AUDIO_SIZE_BYTES = 20 * 1024 * 1024
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-FRONTEND_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
 
-WHISPER_MODEL_SIZE = "base"
-WHISPER_DEVICE = "cpu"
-WHISPER_COMPUTE_TYPE = "int8"
-WHISPER_BEAM_SIZE = 5
+class Settings(BaseSettings):
+    whisper_model_size: str = "base"
+    whisper_device: str = "cpu"
+    whisper_compute_type: str = "int8"
+    whisper_beam_size: int = 5
+
+    model_config = SettingsConfigDict(
+        env_file=Path(__file__).resolve().parents[2] / ".env",
+        extra="ignore",
+    )
+
+
+settings = Settings()
+
+WHISPER_MODEL_SIZE = settings.whisper_model_size
+WHISPER_DEVICE = settings.whisper_device
+WHISPER_COMPUTE_TYPE = settings.whisper_compute_type
+WHISPER_BEAM_SIZE = settings.whisper_beam_size
