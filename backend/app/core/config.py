@@ -2,8 +2,18 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+ALLOWED_AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a"}
+MAX_AUDIO_SIZE_BYTES = 20 * 1024 * 1024
+
 
 class Settings(BaseSettings):
+
+    frontend_origins: list[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
+
+
     whisper_model_size: str = "base"
     whisper_device: str = "cpu"
     whisper_compute_type: str = "int8"
@@ -16,6 +26,8 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+FRONTEND_ORIGINS = settings.frontend_origins
 
 WHISPER_MODEL_SIZE = settings.whisper_model_size
 WHISPER_DEVICE = settings.whisper_device
