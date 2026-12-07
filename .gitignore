@@ -125,7 +125,6 @@ checkpoints/
 recordings/
 data/raw/
 data/processed/
-results/
 outputs/
 tmp/
 temp/
