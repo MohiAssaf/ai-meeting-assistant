@@ -1,0 +1,24 @@
+Hi, Yoni! Today we need to discuss the progress of the development of our new automated document processing platform.
+Hi! I've completed the user interface design. I've prepared three different screens – a home page, a document upload page, and a dashboard displaying the processing results.
+Great. From a technical perspective, we've already built the core architecture. We're using Python for data processing, FastAPI for the backend, and PostgreSQL for data storage.
+Which file formats will the application support?
+Initially, we planned to support PDF, Word, and Excel, but we've decided that the first version will support only PDF and Word. Excel support will be added at a later stage.
+Okay. In that case, I'll update the interface and remove the Excel upload option by December seventh.
+However, we're experiencing a problem with the OCR component. For low-resolution documents, recognition accuracy drops to approximately 78 percent, while our minimum target is 95 percent.
+Is it possible to improve image quality before processing?
+Yes, that's one option. I'll test image preprocessing using OpenCV and compare the results across 50 test documents by December ninth.
+What is the current average processing time per document?
+Approximately 12 seconds for a five-page document. We want to reduce that time to a maximum of eight seconds.
+I suggest adding a progress indicator so users can see the processing status.
+I agree. I'll add the required API endpoint by December tenth.
+I'll integrate the progress indicator into the user interface by December eleventh.
+We also need to discuss security. The documents may contain sensitive information, so we'll use encryption and access control.
+Will there be different user roles?
+Yes, we've decided to introduce two roles – administrator and standard user. However, we haven't selected an authentication method yet. We're considering OAuth 2.0 and integration with Microsoft Entra ID.
+Okay. I'll leave the login page design unfinished until we make a final decision.
+We initially scheduled the deployment for December fifteenth, but because of the OCR issues, I suggest moving it to December twenty-second.
+I agree. It's better to have a stable version than to deploy an application with insufficient accuracy.
+In that case, our next technical meeting will be on December twelfth at eleven in the morning. We'll analyze the test results and make a decision regarding authentication.
+Great. I'll have completed the interface updates by then.
+Thank you. That's everything for today.
+Thank you too!

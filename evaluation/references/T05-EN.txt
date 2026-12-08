@@ -1,0 +1,48 @@
+Hi, Yoni! Sorry I'm late. My previous meeting took a little longer than expected. So... today we need to discuss the implementation of our new customer request management system.
+Hi! No problem. Actually, I received some feedback from the sales department this morning, and there are a few things we need to change.
+What exactly?
+We initially agreed that the system would have four request categories, but our colleagues want to add two more – technical support and complaints.
+Okay, so six categories in total. That shouldn't be a problem, but we'll need to update the database and...
+Just to clarify, they also want the ability to change the category after a request has been created.
+Oh, okay. That's slightly different. We'll also need to add a change history. I'll take responsibility for this task and try to finish by December tenth. Actually, let's make it December eleventh because I have another deployment on the tenth.
+Okay. I'll update the interface design by December eighth.
+By the way, do you have any information about the number of users?
+Yes, we're expecting approximately 120 active users during the first month. After that, the number will probably reach 200, but that hasn't been confirmed yet.
+In that case, we need to perform load testing. I suggest simulating 250 concurrent users.
+Isn't that too many?
+Maybe, but I'd prefer to have some extra capacity. Our target is to keep the average system response time below two seconds.
+Okay, I agree. Who will perform the tests?
+I was thinking of assigning them to Peter, but he'll be on vacation after December fourteenth. We won't assign anyone for now.
+I understand. We also have a problem with the software licensing budget.
+What kind of problem?
+The supplier increased the price from 18 to 24 euros per user per month. With 120 users, that means 2,880 euros per month.
+Wait a minute, that exceeds our approved budget. The maximum amount was 2,500 euros per month.
+Exactly. I suggest negotiating an enterprise license.
+Good idea. Can you contact the supplier by Monday, December seventh?
+Yes, I'll request a new quotation and check whether they offer a discount for an annual contract.
+Sorry, just a second... Okay, let's continue. Where were we?
+We were discussing the licenses. I also wanted to suggest adding automatic email notifications whenever a request's status changes.
+Yes, that's useful, but...
+And possibly notifications in Microsoft Teams.
+Let's not include the Teams integration in the first version. We're approving email notifications only, and we'll leave Teams for the second phase.
+I agree. I'll prepare three email notification templates by December ninth.
+I'll develop the automation using Power Automate by December fifteenth.
+And what about user training? We initially scheduled it for December eighteenth.
+Yes, but I suggest moving it to December twenty-first.
+I won't be able to attend on the twenty-first. Could we do it on the twenty-second?
+Yes, okay. The final training date will be December twenty-second at ten in the morning.
+I'll prepare a user guide and a short demonstration video by December eighteenth.
+Great. We also need to decide whether we're going to migrate the old customer requests.
+I think we should transfer at least the requests from the last six months.
+I'd suggest the last twelve months, but we don't know the volume of data yet.
+Then let's not make a final decision today.
+I agree. I'll request information about the number of old requests from the IT department by December tenth.
+Let's just clarify the deployment date. Is it still January fourth?
+For now, yes, but the date is tentative. We'll confirm it after completing the tests and receiving the new licensing quotation.
+Okay. When will our next meeting be?
+I suggest December sixteenth at eleven thirty in the morning.
+Wait, I have a meeting with the marketing department then. Could we do it at two in the afternoon?
+Yes, no problem. December sixteenth, two in the afternoon.
+Great. I think we've discussed everything.
+Yes, thank you. I'll see you at the next meeting.
+Thank you too. See you soon!
