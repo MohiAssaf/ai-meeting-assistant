@@ -1,22 +1,16 @@
-// Backend audio endpoints.
-
 import { requestJson } from './client'
 
 const TRANSCRIBE_URL = '/api/transcribe'
 
-// Mirrors the backend's TranscriptionResponse model.
 export interface TranscriptionResponse {
   text: string
   language: string
   duration_seconds: number
 }
 
-// Uploads the recording and waits for the Whisper transcript. No `language`
-// query parameter is sent, so the backend detects the language automatically.
-// Transcription runs on the CPU and can take minutes; fetch has no timeout.
+// The backend detects the language. Can take minutes on CPU.
 export function transcribeAudio(file: File): Promise<TranscriptionResponse> {
   const formData = new FormData()
-  // The browser sets the multipart Content-Type (with boundary) automatically.
   formData.append('file', file)
 
   return requestJson<TranscriptionResponse>(

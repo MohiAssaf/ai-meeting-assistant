@@ -4,14 +4,12 @@ interface AudioPreviewProps {
   file: File
 }
 
-// Plays a local audio File. Owns the temporary blob URL for the file.
-// Render with a `key` per file so the preview-failed state resets on a new file.
+// Plays the selected file. Give it a `key` per file to reset its state.
 function AudioPreview({ file }: AudioPreviewProps) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [previewFailed, setPreviewFailed] = useState(false)
 
-  // Create a temporary blob URL for the file and release it when the file
-  // changes or the component unmounts, so the browser can free the memory.
+  // Temporary URL for the file, freed when the file changes.
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return

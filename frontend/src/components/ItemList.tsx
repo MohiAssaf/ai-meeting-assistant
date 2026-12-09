@@ -1,6 +1,5 @@
 interface ItemListProps {
   items: string[]
-  // Shown when the list is empty, e.g. "No tasks identified."
   emptyMessage: string
 }
 
@@ -14,7 +13,7 @@ function ItemList({ items, emptyMessage }: ItemListProps) {
   return (
     <ul className="item-list">
       {visibleItems.map((item, index) => (
-        // Items are plain strings that may repeat and never reorder, so the index is a safe key.
+        // Items never reorder, so the index is a safe key.
         <li key={index}>{item}</li>
       ))}
     </ul>

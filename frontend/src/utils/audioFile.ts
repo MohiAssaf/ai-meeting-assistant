@@ -1,5 +1,4 @@
-// Rules for which audio recordings the app accepts, kept separate from the UI.
-// Keep these in sync with the backend's upload limits.
+// Upload rules. Keep in sync with the backend limits.
 
 import { formatFileSize } from './format'
 
@@ -10,8 +9,7 @@ export const SUPPORTED_FORMATS_LABEL = 'MP3, WAV, or M4A'
 export const MAX_FILE_SIZE_MB = 20
 const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
 
-// Value for <input accept>. Filters the file picker only; drag-and-drop bypasses it,
-// so every file must still go through validateAudioFile.
+// Filters the file picker only; dropped files are checked by validateAudioFile.
 export const ACCEPTED_FILE_TYPES =
   '.mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a'
 
@@ -20,9 +18,7 @@ export function getFileExtension(name: string): string {
   return dot === -1 ? '' : name.slice(dot).toLowerCase()
 }
 
-// Returns a user-facing error message, or null if the file is acceptable.
-// Checks the extension rather than the MIME type, which browsers report
-// inconsistently for M4A files.
+// Returns an error message, or null if the file is OK.
 export function validateAudioFile(file: File): string | null {
   if (!ALLOWED_EXTENSIONS.includes(getFileExtension(file.name))) {
     return `Unsupported file type. Please choose an ${SUPPORTED_FORMATS_LABEL} file.`

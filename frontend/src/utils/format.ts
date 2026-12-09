@@ -1,4 +1,3 @@
-// Display formatting helpers.
 import type { Task } from '../api/analysis'
 
 export function formatFileSize(bytes: number): string {
@@ -19,20 +18,18 @@ export function formatDuration(totalSeconds: number): string {
     : `${minutes}:${seconds}`
 }
 
-// "bg" -> "Bulgarian (bg)", using the browser's built-in language names.
-// Falls back to the raw code if the browser doesn't recognise it.
+// "bg" -> "Bulgarian (bg)"
 export function formatLanguage(code: string): string {
   try {
     const name = new Intl.DisplayNames(['en'], { type: 'language' }).of(code)
     if (name && name !== code) return `${name} (${code})`
   } catch {
-    // Invalid language code; show it as-is.
+    // Unknown code: show it as-is.
   }
   return code
 }
 
-// {description: "Prepare slides", owner: "Yoni", deadline: "December 7"}
-//   -> "Prepare slides — Yoni · by December 7"
+// -> "Prepare slides — Yoni · by December 7"
 export function formatTask(task: Task): string {
   let text = task.description
   if (task.owner) text += ` — ${task.owner}`
