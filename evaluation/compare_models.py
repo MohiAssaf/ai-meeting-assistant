@@ -1,6 +1,7 @@
 import csv
 from pathlib import Path
 from statistics import median
+
 import matplotlib.pyplot as plt
 
 RESULT_DIR = Path(__file__).resolve().parent / "results"

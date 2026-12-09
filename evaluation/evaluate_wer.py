@@ -5,9 +5,8 @@ from pathlib import Path
 
 import jiwer
 import matplotlib.pyplot as plt
-from matplotlib.ticker import PercentFormatter
-
 from compare_models import load_results
+from matplotlib.ticker import PercentFormatter
 
 REFERENCE_DIR = Path(__file__).resolve().parent / "references"
 RESULT_DIR = Path(__file__).resolve().parent / "results"
