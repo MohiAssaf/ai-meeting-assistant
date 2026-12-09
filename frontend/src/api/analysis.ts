@@ -4,11 +4,17 @@ import { requestJson } from './client'
 
 const ANALYZE_URL = '/api/analyze'
 
-// Mirrors the backend's AudioAnalysisResponse model.
+export interface Task {
+  description: string
+  owner: string | null
+  deadline: string | null
+}
+
 export interface AnalysisResponse {
   summary: string
   topics: string[]
-  tasks: string[]
+  decisions: string[]
+  tasks: Task[]
 }
 
 export function analyzeTranscript(transcript: string): Promise<AnalysisResponse> {

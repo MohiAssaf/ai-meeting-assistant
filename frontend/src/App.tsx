@@ -3,6 +3,7 @@ import { analyzeTranscript } from './api/analysis'
 import type { AnalysisResponse } from './api/analysis'
 import { transcribeAudio } from './api/audio'
 import type { TranscriptionResponse } from './api/audio'
+import { formatTask } from './utils/format'
 import AudioUpload from './components/AudioUpload'
 import ItemList from './components/ItemList'
 import ProcessingStatus from './components/ProcessingStatus'
@@ -166,9 +167,15 @@ function App() {
               )}
             </ResultSection>
 
+            <ResultSection title="Decisions" placeholder={analysisPlaceholder}>
+              {analysisResult && (
+                <ItemList items={analysisResult.decisions} emptyMessage="No decisions identified." />
+              )}
+            </ResultSection>
+
             <ResultSection title="Tasks" placeholder={analysisPlaceholder}>
               {analysisResult && (
-                <ItemList items={analysisResult.tasks} emptyMessage="No tasks identified." />
+                <ItemList items={analysisResult.tasks.map(formatTask)} emptyMessage="No tasks identified." />
               )}
             </ResultSection>
           </div>

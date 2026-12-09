@@ -1,4 +1,5 @@
-// Display formatting helpers. Pure functions, no React.
+// Display formatting helpers.
+import type { Task } from '../api/analysis'
 
 export function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
@@ -28,4 +29,13 @@ export function formatLanguage(code: string): string {
     // Invalid language code; show it as-is.
   }
   return code
+}
+
+// {description: "Prepare slides", owner: "Yoni", deadline: "December 7"}
+//   -> "Prepare slides — Yoni · by December 7"
+export function formatTask(task: Task): string {
+  let text = task.description
+  if (task.owner) text += ` — ${task.owner}`
+  if (task.deadline) text += ` · by ${task.deadline}`
+  return text
 }
