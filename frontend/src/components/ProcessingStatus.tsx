@@ -18,7 +18,7 @@ function ProcessingStatus({
 }: ProcessingStatusProps) {
   return (
     <div className="processing-status">
-      {/* Kept mounted so screen readers announce changes to its content. */}
+      {/* Always rendered so screen readers announce updates. */}
       <div aria-live="polite">{stage && <p className="muted">{STAGE_MESSAGES[stage]}</p>}</div>
 
       {transcriptionError && (

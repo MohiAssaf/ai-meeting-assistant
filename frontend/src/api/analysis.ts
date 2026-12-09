@@ -1,14 +1,18 @@
-// Backend transcript analysis endpoint (summary, topics, tasks via a local LLM).
-
 import { requestJson } from './client'
 
 const ANALYZE_URL = '/api/analyze'
 
-// Mirrors the backend's AudioAnalysisResponse model.
+export interface Task {
+  description: string
+  owner: string | null
+  deadline: string | null
+}
+
 export interface AnalysisResponse {
   summary: string
   topics: string[]
-  tasks: string[]
+  decisions: string[]
+  tasks: Task[]
 }
 
 export function analyzeTranscript(transcript: string): Promise<AnalysisResponse> {
@@ -30,7 +34,7 @@ function describeAnalysisError(status: number, detail: string | null): string {
     case 504:
       return 'The language model took too long to respond. Retry the analysis, or try a shorter recording.'
     case 502: {
-      // The backend uses 502 both for LLM errors and for invalid LLM output.
+      // LLM error or invalid LLM output.
       const reason = detail ? ` (${detail.replace(/\.$/, '')})` : ''
       return `The language model returned an error or an invalid response${reason}. Retry the analysis; if it keeps failing, check that the Ollama model is installed.`
     }

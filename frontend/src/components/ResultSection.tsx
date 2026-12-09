@@ -4,9 +4,7 @@ const DEFAULT_PLACEHOLDER = 'Results will appear here after processing.'
 
 interface ResultSectionProps {
   title: string
-  // Span the full width of the results grid.
   wide?: boolean
-  // Shown when there is no content, e.g. while processing.
   placeholder?: string
   children?: ReactNode
 }

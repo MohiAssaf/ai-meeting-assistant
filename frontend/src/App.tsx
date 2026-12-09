@@ -3,6 +3,7 @@ import { analyzeTranscript } from './api/analysis'
 import type { AnalysisResponse } from './api/analysis'
 import { transcribeAudio } from './api/audio'
 import type { TranscriptionResponse } from './api/audio'
+import { formatTask } from './utils/format'
 import AudioUpload from './components/AudioUpload'
 import ItemList from './components/ItemList'
 import ProcessingStatus from './components/ProcessingStatus'
@@ -10,7 +11,6 @@ import ResultSection from './components/ResultSection'
 import Transcript from './components/Transcript'
 import './App.css'
 
-// The lifecycle of one request: transcription, then analysis of the transcript.
 type RequestState<T> =
   | { status: 'idle' }
   | { status: 'loading' }
@@ -23,7 +23,7 @@ function getErrorMessage(err: unknown, fallback: string): string {
   return err instanceof Error ? err.message : fallback
 }
 
-// What the analysis sections show when there is no analysis result.
+// Text shown in the analysis sections while there is no result.
 function getAnalysisPlaceholder(
   transcript: TranscriptionResponse | null,
   analysis: RequestState<AnalysisResponse>,
@@ -55,7 +55,7 @@ function App() {
 
   function handleFileChange(file: File | null) {
     setSelectedFile(file)
-    // Previous results and errors belong to the previous recording.
+    // New file: clear old results.
     setTranscription(IDLE)
     setAnalysis(IDLE)
   }
@@ -85,7 +85,7 @@ function App() {
     }
     setTranscription({ status: 'success', result })
 
-    // The backend rejects empty transcripts, so there is nothing to analyze.
+    // Nothing to analyze.
     if (result.text.trim() === '') return
 
     await runAnalysis(result.text)
@@ -93,7 +93,7 @@ function App() {
 
   function handleRetryAnalysis() {
     if (!transcript || isBusy) return
-    // Reuses the existing transcript; the recording is not transcribed again.
+    // Reuses the transcript; no new transcription.
     void runAnalysis(transcript.text)
   }
 
@@ -166,9 +166,15 @@ function App() {
               )}
             </ResultSection>
 
+            <ResultSection title="Decisions" placeholder={analysisPlaceholder}>
+              {analysisResult && (
+                <ItemList items={analysisResult.decisions} emptyMessage="No decisions identified." />
+              )}
+            </ResultSection>
+
             <ResultSection title="Tasks" placeholder={analysisPlaceholder}>
               {analysisResult && (
-                <ItemList items={analysisResult.tasks} emptyMessage="No tasks identified." />
+                <ItemList items={analysisResult.tasks.map(formatTask)} emptyMessage="No tasks identified." />
               )}
             </ResultSection>
           </div>

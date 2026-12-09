@@ -13,11 +13,9 @@ import { formatFileSize } from '../utils/format'
 interface AudioUploadProps {
   file: File | null
   onFileChange: (file: File | null) => void
-  // Prevents changing the file, e.g. while it is being uploaded.
   disabled?: boolean
 }
 
-// File selection: picker, drag-and-drop, validation feedback, and the selected-file view.
 function AudioUpload({ file, onFileChange, disabled = false }: AudioUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [error, setError] = useState<string | null>(null)
@@ -32,7 +30,6 @@ function AudioUpload({ file, onFileChange, disabled = false }: AudioUploadProps)
     const candidate = files[0]
     const message = validateAudioFile(candidate)
     if (message) {
-      // Keep any previously selected valid file.
       setError(message)
       return
     }
@@ -47,13 +44,12 @@ function AudioUpload({ file, onFileChange, disabled = false }: AudioUploadProps)
 
   function handleInputChange(event: ChangeEvent<HTMLInputElement>) {
     handleFiles(event.target.files)
-    // Reset so choosing the same file again still triggers onChange.
+    // Lets the same file be picked again.
     event.target.value = ''
   }
 
   function handleDragOver(event: DragEvent<HTMLDivElement>) {
-    // preventDefault marks this element as a valid drop target. It is still
-    // called when disabled, so a dropped file isn't opened in a new tab.
+    // Allows dropping, and stops the browser from opening the file.
     event.preventDefault()
     if (disabled) {
       event.dataTransfer.dropEffect = 'none'
@@ -63,7 +59,7 @@ function AudioUpload({ file, onFileChange, disabled = false }: AudioUploadProps)
   }
 
   function handleDragLeave(event: DragEvent<HTMLDivElement>) {
-    // Ignore dragleave events caused by moving between child elements.
+    // Ignore moving over child elements.
     if (event.currentTarget.contains(event.relatedTarget as Node | null)) return
     setIsDragging(false)
   }
