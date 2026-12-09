@@ -1,11 +1,18 @@
 import httpx
 
+from app.core.config import (
+    LLM_MODEL,
+    LLM_SEED,
+    LLM_TEMPERATURE,
+    LLM_TIMEOUT_SECONDS,
+    OLLAMA_URL,
+)
 from app.schemas.analysis import AudioAnalysisResponse
 
 
 async def analyze_transcript(transcript: str) -> AudioAnalysisResponse:
     payload = {
-        "model": "qwen3:4b-instruct",
+        "model": LLM_MODEL,
         "messages": [
             {
                 "role": "system",
@@ -26,11 +33,15 @@ async def analyze_transcript(transcript: str) -> AudioAnalysisResponse:
         ],
         "format": AudioAnalysisResponse.model_json_schema(),
         "stream": False,
+        "options": {
+            "temperature": LLM_TEMPERATURE,
+            "seed": LLM_SEED,
+        },
     }
 
-    async with httpx.AsyncClient(timeout=120.0) as client:
+    async with httpx.AsyncClient(timeout=LLM_TIMEOUT_SECONDS) as client:
         response = await client.post(
-            "http://localhost:11434/api/chat",
+            f"{OLLAMA_URL.rstrip('/')}/api/chat",
             json=payload,
         )
         response.raise_for_status()
