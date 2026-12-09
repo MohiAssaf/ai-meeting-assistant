@@ -1,10 +1,11 @@
 import csv
-from pathlib import Path
-from time import perf_counter
-from statistics import median
 from dataclasses import dataclass
-from app.services.transcription import get_transcription_model, transcribe_audio
+from pathlib import Path
+from statistics import median
+from time import perf_counter
+
 from app.core.config import WHISPER_MODEL_SIZE
+from app.services.transcription import get_transcription_model, transcribe_audio
 from dataset import Recording, validate_dataset
 
 

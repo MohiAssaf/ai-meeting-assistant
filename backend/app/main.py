@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import FRONTEND_ORIGINS
-from app.routers import audio, health, analysis
+from app.routers import analysis, audio, health
 
 app = FastAPI(
     title="AI Audio Transcription & Summarization API",

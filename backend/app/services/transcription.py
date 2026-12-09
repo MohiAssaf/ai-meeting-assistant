@@ -4,12 +4,11 @@ from pathlib import Path
 
 from faster_whisper import WhisperModel
 
-
 from app.core.config import (
-    WHISPER_MODEL_SIZE,
-    WHISPER_DEVICE,
-    WHISPER_COMPUTE_TYPE,
     WHISPER_BEAM_SIZE,
+    WHISPER_COMPUTE_TYPE,
+    WHISPER_DEVICE,
+    WHISPER_MODEL_SIZE,
 )
 
 
