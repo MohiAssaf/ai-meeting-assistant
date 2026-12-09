@@ -2,9 +2,8 @@ import httpx
 from fastapi import APIRouter, HTTPException
 from pydantic import ValidationError
 
-from app.schemas.analysis import AudioAnalysisResponse, AudioAnalysisRequest
+from app.schemas.analysis import AudioAnalysisRequest, AudioAnalysisResponse
 from app.services.analysis import analyze_transcript
-
 
 router = APIRouter(tags=["Audio Analysis"])
 

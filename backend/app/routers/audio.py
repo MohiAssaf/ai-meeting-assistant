@@ -1,17 +1,15 @@
 import shutil
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-
-from starlette.concurrency import run_in_threadpool
-
-from app.services.transcription import transcribe_audio
-
 from typing import Annotated
-from fastapi import APIRouter, File, UploadFile, HTTPException
+
+from av.error import InvalidDataError
+from fastapi import APIRouter, File, HTTPException, UploadFile
+from starlette.concurrency import run_in_threadpool
 
 from app.schemas.audio import AudioUploadResponse, TranscriptionResponse
 from app.services.audio_validation import validate_audio_upload
-from av.error import InvalidDataError
+from app.services.transcription import transcribe_audio
 
 router = APIRouter(tags=["Audio"])
 
