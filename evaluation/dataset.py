@@ -2,7 +2,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-RECORDINGS_DIR = Path(__file__).resolve().parent / "recordings"
+from paths import RECORDINGS_DIR
+
 
 @dataclass(frozen=True)
 class Recording:

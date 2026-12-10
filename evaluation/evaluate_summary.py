@@ -2,18 +2,13 @@ import asyncio
 import csv
 import json
 import re
-from pathlib import Path
 from statistics import mean
 
 from app.services.analysis import analyze_transcript
-from compare_models import load_results
 from dataset import Recording, validate_dataset
-from evaluate_wer import load_reference
+from loaders import load_reference, load_results
+from paths import EXPECTED_DIR, RESULT_DIR, SUMMARY_DIR
 
-EVALUATION_DIR = Path(__file__).resolve().parent
-EXPECTED_DIR = EVALUATION_DIR / "references" / "expected"
-RESULT_DIR = EVALUATION_DIR / "results"
-SUMMARY_DIR = RESULT_DIR / "summaries"
 SOURCES = ["reference", "small", "base"]
 SCORES_CSV = RESULT_DIR / "summary_scores.csv"
 

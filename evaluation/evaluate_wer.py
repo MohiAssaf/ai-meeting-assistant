@@ -5,11 +5,9 @@ from pathlib import Path
 
 import jiwer
 import matplotlib.pyplot as plt
-from compare_models import load_results
+from loaders import load_reference, load_results
 from matplotlib.ticker import PercentFormatter
-
-REFERENCE_DIR = Path(__file__).resolve().parent / "references"
-RESULT_DIR = Path(__file__).resolve().parent / "results"
+from paths import RESULT_DIR
 
 
 def normalize_text(text: str) -> str:
@@ -23,11 +21,6 @@ def normalize_text(text: str) -> str:
     )
 
     return " ".join(text.split())
-
-
-def load_reference(reference_name: str) -> str:
-    path = REFERENCE_DIR / f"{reference_name}.txt"
-    return path.read_text(encoding="utf-8")
 
 
 def calculate_wer(reference: str, prediction: str) -> float:

@@ -1,20 +1,9 @@
 import csv
-from pathlib import Path
 from statistics import median
 
 import matplotlib.pyplot as plt
-
-RESULT_DIR = Path(__file__).resolve().parent / "results"
-
-
-def load_results(model_name: str) -> dict[str, dict]:
-    path = RESULT_DIR / f"whisper_{model_name}.csv"
-
-    with path.open("r", encoding="utf-8", newline="") as file:
-        reader = csv.DictReader(file)
-
-        return {row["recording"]: row for row in reader}
-
+from loaders import load_results
+from paths import RESULT_DIR
 
 if __name__ == "__main__":
     base_results = load_results("base")

@@ -1,12 +1,12 @@
 import csv
 from dataclasses import dataclass
-from pathlib import Path
 from statistics import median
 from time import perf_counter
 
 from app.core.config import WHISPER_MODEL_SIZE
 from app.services.transcription import get_transcription_model, transcribe_audio
 from dataset import Recording, validate_dataset
+from paths import RESULT_DIR
 
 
 @dataclass(frozen=True)
@@ -72,7 +72,7 @@ if __name__ == "__main__":
 
     print(f"\nCompleted: {len(results)} recordings")
 
-    output_path = Path(__file__).resolve().parent / "results" / f"whisper_{WHISPER_MODEL_SIZE}.csv"
+    output_path = RESULT_DIR / f"whisper_{WHISPER_MODEL_SIZE}.csv"
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with output_path.open("w", newline="", encoding="utf-8") as file:
