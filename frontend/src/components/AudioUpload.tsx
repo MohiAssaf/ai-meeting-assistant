@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import type { ChangeEvent, DragEvent } from 'react'
 import AudioPreview from './AudioPreview'
+import Icon from './Icon'
 import {
   ACCEPTED_FILE_TYPES,
   MAX_FILE_SIZE_MB,
@@ -96,7 +97,9 @@ function AudioUpload({ file, onFileChange, disabled = false }: AudioUploadProps)
       {file ? (
         <div className="selected-file">
           <div className="file-details">
-            <span className="file-icon" aria-hidden="true">♪</span>
+            <span className="file-icon">
+              <Icon name="music" size={20} />
+            </span>
             <div className="file-meta">
               <p className="file-name" title={file.name}>{file.name}</p>
               <p className="muted">
@@ -134,7 +137,9 @@ function AudioUpload({ file, onFileChange, disabled = false }: AudioUploadProps)
           disabled={disabled}
           aria-describedby="upload-hint"
         >
-          <span className="dropzone-icon" aria-hidden="true">↑</span>
+          <span className="dropzone-icon">
+            <Icon name="upload" size={22} />
+          </span>
           <span className="dropzone-title">
             Drag &amp; drop a recording or <span className="link">browse</span>
           </span>

@@ -18,8 +18,8 @@ function ProcessingStatus({
 }: ProcessingStatusProps) {
   return (
     <div className="processing-status">
-      {/* Always rendered so screen readers announce updates. */}
-      <div aria-live="polite">{stage && <p className="muted">{STAGE_MESSAGES[stage]}</p>}</div>
+      {/* For screen readers; the progress steps show it visually. */}
+      <div aria-live="polite">{stage && <p className="visually-hidden">{STAGE_MESSAGES[stage]}</p>}</div>
 
       {transcriptionError && (
         <p className="error" role="alert">

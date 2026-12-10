@@ -1,9 +1,12 @@
+import Icon from './Icon'
+
 interface ItemListProps {
   items: string[]
   emptyMessage: string
+  variant?: 'bullet' | 'check' | 'chips'
 }
 
-function ItemList({ items, emptyMessage }: ItemListProps) {
+function ItemList({ items, emptyMessage, variant = 'bullet' }: ItemListProps) {
   const visibleItems = items.map((item) => item.trim()).filter((item) => item !== '')
 
   if (visibleItems.length === 0) {
@@ -11,10 +14,17 @@ function ItemList({ items, emptyMessage }: ItemListProps) {
   }
 
   return (
-    <ul className="item-list">
+    <ul className={`item-list is-${variant}`}>
       {visibleItems.map((item, index) => (
         // Items never reorder, so the index is a safe key.
-        <li key={index}>{item}</li>
+        <li key={index}>
+          {variant === 'check' && (
+            <span className="item-mark">
+              <Icon name="check" size={14} />
+            </span>
+          )}
+          <span>{item}</span>
+        </li>
       ))}
     </ul>
   )
