@@ -1,5 +1,3 @@
-import type { Task } from '../api/analysis'
-
 export function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
@@ -27,12 +25,4 @@ export function formatLanguage(code: string): string {
     // Unknown code: show it as-is.
   }
   return code
-}
-
-// -> "Prepare slides — Yoni · by December 7"
-export function formatTask(task: Task): string {
-  let text = task.description
-  if (task.owner) text += ` — ${task.owner}`
-  if (task.deadline) text += ` · by ${task.deadline}`
-  return text
 }

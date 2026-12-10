@@ -3,11 +3,15 @@ import { analyzeTranscript } from './api/analysis'
 import type { AnalysisResponse } from './api/analysis'
 import { transcribeAudio } from './api/audio'
 import type { TranscriptionResponse } from './api/audio'
-import { formatTask } from './utils/format'
 import AudioUpload from './components/AudioUpload'
+import EmptyResults from './components/EmptyResults'
+import Icon from './components/Icon'
 import ItemList from './components/ItemList'
 import ProcessingStatus from './components/ProcessingStatus'
 import ResultSection from './components/ResultSection'
+import StepIndicator from './components/StepIndicator'
+import type { Step, StepState } from './components/StepIndicator'
+import TaskList from './components/TaskList'
 import Transcript from './components/Transcript'
 import './App.css'
 
@@ -23,7 +27,6 @@ function getErrorMessage(err: unknown, fallback: string): string {
   return err instanceof Error ? err.message : fallback
 }
 
-// Text shown in the analysis sections while there is no result.
 function getAnalysisPlaceholder(
   transcript: TranscriptionResponse | null,
   analysis: RequestState<AnalysisResponse>,
@@ -32,8 +35,21 @@ function getAnalysisPlaceholder(
     return 'Nothing to analyze — the transcript is empty.'
   }
   if (analysis.status === 'loading') return 'Analyzing the transcript…'
-  if (analysis.status === 'error') return 'The analysis did not complete. You can retry it above.'
+  if (analysis.status === 'error') return 'The analysis did not complete. You can retry it on the left.'
   return undefined
+}
+
+function getStepState(request: RequestState<unknown>): StepState {
+  switch (request.status) {
+    case 'loading':
+      return 'active'
+    case 'success':
+      return 'done'
+    case 'error':
+      return 'error'
+    default:
+      return 'pending'
+  }
 }
 
 function App() {
@@ -52,6 +68,32 @@ function App() {
   const transcript = transcription.status === 'success' ? transcription.result : null
   const analysisResult = analysis.status === 'success' ? analysis.result : null
   const analysisPlaceholder = getAnalysisPlaceholder(transcript, analysis)
+
+  const showResults = transcription.status === 'loading' || transcript !== null
+  const analysisLoading = isBusy
+
+  const steps: Step[] = [
+    {
+      title: 'Upload',
+      detail: selectedFile ? selectedFile.name : 'MP3, WAV or M4A',
+      icon: 'upload',
+      state: selectedFile ? 'done' : 'active',
+    },
+    {
+      title: 'Transcribe',
+      detail: 'Whisper · speech to text',
+      icon: 'waveform',
+      state: getStepState(transcription),
+      timed: true,
+    },
+    {
+      title: 'Analyze',
+      detail: 'Local LLM · summary, tasks, decisions',
+      icon: 'sparkles',
+      state: getStepState(analysis),
+      timed: true,
+    },
+  ]
 
   function handleFileChange(file: File | null) {
     setSelectedFile(file)
@@ -85,7 +127,6 @@ function App() {
     }
     setTranscription({ status: 'success', result })
 
-    // Nothing to analyze.
     if (result.text.trim() === '') return
 
     await runAnalysis(result.text)
@@ -99,87 +140,139 @@ function App() {
 
   return (
     <div className="page">
-      <header className="header">
-        <h1>AI Audio Transcription &amp; Summarization</h1>
-        <p className="lead">
-          Upload a lecture, meeting, interview, or voice note to get a transcript, a concise
-          summary, the key topics, and any tasks that were mentioned.
-        </p>
-      </header>
+      <div className="layout">
+        <aside className="sidebar">
+          <header className="brand">
+            <span className="brand-logo">
+              <Icon name="waveform" size={22} />
+            </span>
+            <div>
+              <h1>AI Meeting Assistant</h1>
+              <p className="muted">Transcribe meetings and get the summary, tasks and decisions.</p>
+            </div>
+          </header>
 
-      <main>
-        <section aria-labelledby="upload-heading">
-          <h2 id="upload-heading">Recording</h2>
-          <AudioUpload file={selectedFile} onFileChange={handleFileChange} disabled={isBusy} />
+          <section aria-labelledby="upload-heading">
+            <h2 id="upload-heading">Recording</h2>
+            <AudioUpload file={selectedFile} onFileChange={handleFileChange} disabled={isBusy} />
 
-          <div className="process">
             <button
               type="button"
-              className="button primary"
+              className="button primary process-button"
               onClick={handleProcess}
               disabled={!selectedFile || isBusy}
-              aria-describedby="process-hint"
             >
+              {isBusy ? <span className="spinner" /> : <Icon name="sparkles" />}
               {stage === 'transcribing'
                 ? 'Transcribing…'
                 : stage === 'analyzing'
                   ? 'Analyzing…'
                   : 'Transcribe & analyze'}
             </button>
-            <p id="process-hint" className="muted">
-              Speech is transcribed locally with Whisper, then analyzed by a local language model.
-              Longer recordings can take a few minutes.
-            </p>
-          </div>
 
-          <ProcessingStatus
-            stage={stage}
-            transcriptionError={transcription.status === 'error' ? transcription.message : null}
-            analysisError={analysis.status === 'error' ? analysis.message : null}
-            onRetryAnalysis={handleRetryAnalysis}
-          />
-        </section>
+            <ProcessingStatus
+              stage={stage}
+              transcriptionError={transcription.status === 'error' ? transcription.message : null}
+              analysisError={analysis.status === 'error' ? analysis.message : null}
+              onRetryAnalysis={handleRetryAnalysis}
+            />
+          </section>
 
-        <section aria-labelledby="results-heading">
+          <section aria-labelledby="progress-heading">
+            <h2 id="progress-heading">Progress</h2>
+            <div className="card steps-card">
+              <StepIndicator steps={steps} />
+            </div>
+          </section>
+
+          <p className="privacy-note">
+            <Icon name="lock" size={15} />
+            Runs locally: the audio never leaves this computer. Longer recordings can take a few
+            minutes.
+          </p>
+        </aside>
+
+        <main className="results" aria-labelledby="results-heading">
           <h2 id="results-heading">Results</h2>
-          <div className="results-grid">
-            <ResultSection
-              title="Transcript"
-              wide
-              placeholder={stage === 'transcribing' ? 'Transcribing the recording…' : undefined}
-            >
-              {transcript && <Transcript transcript={transcript} />}
-            </ResultSection>
 
-            <ResultSection title="Summary" wide placeholder={analysisPlaceholder}>
-              {analysisResult &&
-                (analysisResult.summary.trim() !== '' ? (
-                  <p className="summary-text">{analysisResult.summary}</p>
-                ) : (
-                  <p className="muted">No summary was returned.</p>
-                ))}
-            </ResultSection>
+          {showResults ? (
+            <div className="results-grid">
+              <ResultSection
+                title="Summary"
+                icon="sparkles"
+                wide
+                loading={analysisLoading}
+                placeholder={analysisPlaceholder}
+              >
+                {analysisResult &&
+                  (analysisResult.summary.trim() !== '' ? (
+                    <p className="summary-text">{analysisResult.summary}</p>
+                  ) : (
+                    <p className="muted">No summary was returned.</p>
+                  ))}
+              </ResultSection>
 
-            <ResultSection title="Topics" placeholder={analysisPlaceholder}>
-              {analysisResult && (
-                <ItemList items={analysisResult.topics} emptyMessage="No topics identified." />
-              )}
-            </ResultSection>
+              <ResultSection
+                title="Tasks"
+                icon="checkSquare"
+                count={analysisResult?.tasks.length}
+                wide
+                loading={analysisLoading}
+                placeholder={analysisPlaceholder}
+                delay={60}
+              >
+                {analysisResult && <TaskList tasks={analysisResult.tasks} />}
+              </ResultSection>
 
-            <ResultSection title="Decisions" placeholder={analysisPlaceholder}>
-              {analysisResult && (
-                <ItemList items={analysisResult.decisions} emptyMessage="No decisions identified." />
-              )}
-            </ResultSection>
+              <ResultSection
+                title="Decisions"
+                icon="flag"
+                count={analysisResult?.decisions.length}
+                loading={analysisLoading}
+                placeholder={analysisPlaceholder}
+                delay={120}
+              >
+                {analysisResult && (
+                  <ItemList
+                    items={analysisResult.decisions}
+                    emptyMessage="No decisions identified."
+                    variant="check"
+                  />
+                )}
+              </ResultSection>
 
-            <ResultSection title="Tasks" placeholder={analysisPlaceholder}>
-              {analysisResult && (
-                <ItemList items={analysisResult.tasks.map(formatTask)} emptyMessage="No tasks identified." />
-              )}
-            </ResultSection>
-          </div>
-        </section>
-      </main>
+              <ResultSection
+                title="Topics"
+                icon="hash"
+                count={analysisResult?.topics.length}
+                loading={analysisLoading}
+                placeholder={analysisPlaceholder}
+                delay={180}
+              >
+                {analysisResult && (
+                  <ItemList
+                    items={analysisResult.topics}
+                    emptyMessage="No topics identified."
+                    variant="chips"
+                  />
+                )}
+              </ResultSection>
+
+              <ResultSection
+                title="Transcript"
+                icon="fileText"
+                wide
+                loading={transcription.status === 'loading'}
+                delay={240}
+              >
+                {transcript && <Transcript transcript={transcript} />}
+              </ResultSection>
+            </div>
+          ) : (
+            <EmptyResults />
+          )}
+        </main>
+      </div>
     </div>
   )
 }
