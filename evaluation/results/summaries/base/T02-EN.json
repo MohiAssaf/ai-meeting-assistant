@@ -1,0 +1,50 @@
+{
+  "summary": "The team has assigned responsibilities for the upcoming product presentation on December 18th. Tasks include preparing promotional materials and customer invitations, with deadlines of December 11th and December 14th respectively. The final list of 35 potential attendees will be confirmed by December 9th. A catering budget of 450 euros is approved, with quotations to be requested by December 10th. The technical equipment (projector, microphones, internet) will be managed by one team member, with a technical check scheduled for December 17th at 2 p.m. The guest welcome team will be decided in the next meeting. The next meeting is set for December 11th at 9:30 a.m. to review progress and finalize catering decisions.",
+  "topics": [
+    "Presentation date and time",
+    "Promotional materials and invitations",
+    "Attendee list confirmation",
+    "Catering budget and quotations",
+    "Technical equipment and check",
+    "Guest welcome responsibility",
+    "Next meeting schedule"
+  ],
+  "decisions": [
+    "The presentation is scheduled for December 18th, starting at 11 a.m. in the main conference room.",
+    "The maximum budget for catering is set at 450 euros.",
+    "The next meeting will be on December 11th at 9:30 a.m. to review progress and make a final decision on catering.",
+    "The technical check will be performed on December 17th at 2 p.m. in the main conference room."
+  ],
+  "tasks": [
+    {
+      "description": "Prepare promotional materials",
+      "owner": "Uni",
+      "deadline": "December 11th"
+    },
+    {
+      "description": "Send customer invitations",
+      "owner": "Uni",
+      "deadline": "December  14th"
+    },
+    {
+      "description": "Confirm the final list of 35 potential attendees",
+      "owner": "Hi",
+      "deadline": "December 9th"
+    },
+    {
+      "description": "Request quotations from two catering companies",
+      "owner": "Hi",
+      "deadline": "December 10th"
+    },
+    {
+      "description": "Perform technical check (projector, microphones, internet connection)",
+      "owner": "Uni",
+      "deadline": "December 17th"
+    },
+    {
+      "description": "Review progress of all tasks and make final decision on catering",
+      "owner": "Team (in next meeting)",
+      "deadline": "December 11th"
+    }
+  ]
+}

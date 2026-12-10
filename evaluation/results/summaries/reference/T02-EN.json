@@ -1,0 +1,45 @@
+{
+  "summary": "The team has agreed on the presentation date, time, and location. Yoni will prepare promotional materials and customer invitations, with materials ready by December 11th and invitations sent by December 14th. A colleague will contact two catering companies for quotations by December 10th. Another team member will handle technical equipment and conduct a technical check on December 17th. The final list of attendees will be confirmed by December 9th. The next meeting is scheduled for December 11th at 9:30 a.m. to review progress and finalize catering decisions. The welcome team will be decided in the next meeting.",
+  "topics": [
+    "Presentation date and time",
+    "Promotional materials and invitations",
+    "Catering budget and vendor quotations",
+    "Technical equipment and check",
+    "Guest welcome team",
+    "Next meeting schedule"
+  ],
+  "decisions": [
+    "The presentation is scheduled for December 18th, starting at 11:00 a.m. in the main conference room.",
+    "The maximum budget for catering is set at 450 euros.",
+    "The technical check will be performed on December 17th at 2:00 p.m. in the main conference room.",
+    "The next meeting will be on December 11th at 9:30 a.m. to review progress and finalize catering decisions.",
+    "The responsibility for welcoming guests on the day of the event will be left open until the next meeting."
+  ],
+  "tasks": [
+    {
+      "description": "Prepare promotional materials for the presentation",
+      "owner": "Yoni",
+      "deadline": "2023-12-11"
+    },
+    {
+      "description": "Send customer invitations",
+      "owner": "Yoni",
+      "deadline": "2023-12-14"
+    },
+    {
+      "description": "Request quotations from two catering companies",
+      "owner": "Unknown",
+      "deadline": "2023-12-10"
+    },
+    {
+      "description": "Conduct technical check (projector, microphones, internet connection)",
+      "owner": "Unknown",
+      "deadline": "2023-12-17"
+    },
+    {
+      "description": "Confirm final list of 35 potential attendees",
+      "owner": "Unknown",
+      "deadline": "2023-12-09"
+    }
+  ]
+}

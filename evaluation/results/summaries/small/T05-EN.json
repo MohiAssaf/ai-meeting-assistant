@@ -1,0 +1,68 @@
+{
+  "summary": "The team discussed and agreed on key aspects of the new Customer Request Management System, including category expansion, system functionality (category changes and change history), user training, data migration, load testing, licensing, and next steps. Key decisions were made on feature inclusion, testing scope, timeline adjustments, and meeting scheduling. Responsibilities and deadlines were assigned for specific tasks, with a focus on ensuring system performance, user readiness, and budget compliance.",
+  "topics": [
+    "Request categories expansion (from 4 to 6)",
+    "System functionality (category change after creation and change history)",
+    "User training schedule adjustment (to December 22nd)",
+    "Load testing with 250 concurrent users",
+    "Software licensing budget issue and enterprise license negotiation",
+    "Email notifications (first version only)",
+    "Data migration scope (to be determined based on IT data)",
+    "Deployment date (tentative: January 4th)",
+    "Next meeting (December 16th at 2:00 p.m.)"
+  ],
+  "decisions": [
+    "The Customer Request Management System will have six categories: existing four plus two new ones (technical support and complaints).",
+    "The system will allow changing a request category after creation, requiring the addition of a change history feature.",
+    "Email notifications will be included in the first version when a request status changes; Microsoft Teams integration will be deferred to the second phase.",
+    "User training will be moved to December 22nd at 10 a.m., with the user guide and short demonstration video to be prepared by December 18th.",
+    "The migration of old customer requests will be deferred to a later date; the IT department will provide information about the number of old requests by December 10th.",
+    "Load testing will be performed with 250 concurrent users to ensure average system response time remains below two seconds.",
+    "The software licensing budget has exceeded the approved amount (2,500 euros/month), and an enterprise license is recommended for negotiation.",
+    "The new licensing quotation will be requested from the supplier by Monday, December 7th, with a focus on an annual contract discount.",
+    "The deployment date remains tentative at January 4th, pending successful testing and receipt of the new licensing quotation.",
+    "The next meeting will be scheduled for December 16th at 2:00 p.m."
+  ],
+  "tasks": [
+    {
+      "description": "Update the database to support six request categories and allow category changes with a change history.",
+      "owner": "Yoni",
+      "deadline": "2023-12-11"
+    },
+    {
+      "description": "Update the interface design to reflect the new request categories and functionality.",
+      "owner": "Yoni",
+      "deadline": "2023-12-08"
+    },
+    {
+      "description": "Prepare three email notification templates for status changes.",
+      "owner": "Yoni",
+      "deadline": "2023-12-09"
+    },
+    {
+      "description": "Develop automation for email notifications using Power Automate.",
+      "owner": "Yoni",
+      "deadline": "2023-12-15"
+    },
+    {
+      "description": "Prepare a user guide and a short demonstration video for user training.",
+      "owner": "Yoni",
+      "deadline": "2023-12-18"
+    },
+    {
+      "description": "Request information from the IT department about the number of old customer requests to determine migration scope.",
+      "owner": "Yoni",
+      "deadline": "2023-12-10"
+    },
+    {
+      "description": "Contact the software supplier to request a new quotation and inquire about enterprise or annual contract discounts.",
+      "owner": "Yoni",
+      "deadline": "2023-12-07"
+    },
+    {
+      "description": "Conduct load testing with 250 concurrent users to ensure system response time stays below two seconds.",
+      "owner": "null",
+      "deadline": "2023-12-16"
+    }
+  ]
+}

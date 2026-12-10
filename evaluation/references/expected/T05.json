@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {"description": "Contact the supplier for a new licence quotation", "owner": "Yoni", "deadline_day": 7},
+    {"description": "Update the user interface design", "owner": "Yoni", "deadline_day": 8},
+    {"description": "Prepare three email notification templates", "owner": "Yoni", "deadline_day": 9},
+    {"description": "Ask IT about the volume of historical data", "owner": "Yulian", "deadline_day": 10},
+    {"description": "Implement the new categories and change history", "owner": "Yulian", "deadline_day": 11},
+    {"description": "Build the email automation with Power Automate", "owner": "Yulian", "deadline_day": 15},
+    {"description": "Prepare the user guide and demo video", "owner": "Yoni", "deadline_day": 18}
+  ],
+  "key_numbers": [7, 8, 9, 10, 11, 15, 16, 18, 22, 24, 120, 200, 250, 2500, 2880]
+}

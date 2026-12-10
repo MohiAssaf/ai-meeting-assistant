@@ -1,0 +1,8 @@
+{
+  "tasks": [
+    {"description": "Finish the last three slides and add the charts", "owner": "Yoni", "deadline_day": 7},
+    {"description": "Finish the remaining technical documentation", "owner": "Yulian", "deadline_day": 8},
+    {"description": "Compare offers from three suppliers and prepare an analysis", "owner": "Yoni", "deadline_day": 9}
+  ],
+  "key_numbers": [7, 8, 9, 10, 70, 2500]
+}

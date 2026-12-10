@@ -1,0 +1,48 @@
+{
+  "summary": "The team has finalized the marketing campaign plan for the new product line. The budget has been adjusted to 12,000 euros within the finance department's limit, with allocations split between social media, Google Ads, and content creation. The launch date has been moved to January eleventh to avoid the Christmas holidays and ensure adequate preparation. The target platforms are Instagram and Facebook, with TikTok to be evaluated post-month one. Success metrics are set at a 3% conversion rate and a 20 euro maximum customer acquisition cost. Monitoring and reporting will be handled by the team, with a dashboard to be delivered by December eighteenth. Responsibility for customer communication will be assigned in coordination with the sales department. A follow-up meeting is scheduled for December fourteenth at 10:30 AM to review materials and finalize the external agency decision.",
+  "topics": [
+    "Budget allocation",
+    "Advertising channels",
+    "Launch date",
+    "Target audience",
+    "Success metrics",
+    "External agency evaluation",
+    "Monitoring and reporting"
+  ],
+  "decisions": [
+    "The final budget allocation is 6,000 euros for social media, 3,000 euros for Google Ads, and 3,000 euros for advertising content creation.",
+    "The campaign will launch on January eleventh, instead of December twenty-first, to allow sufficient time for preparation and testing.",
+    "The target audience will be focused on Instagram and Facebook, with TikTok to be reconsidered after the first month.",
+    "The success metrics will include a minimum conversion rate of three percent and a maximum customer acquisition cost of 20 euros.",
+    "A weekly report will be prepared to monitor conversion rate and customer acquisition cost.",
+    "An automated dashboard to visualize campaign results will be created by December eighteenth.",
+    "The responsibility for communicating with potential customers will be assigned in a discussion with the sales department."
+  ],
+  "tasks": [
+    {
+      "description": "Prepare a target audience analysis",
+      "owner": "Yoni",
+      "deadline": "2023-12-08"
+    },
+    {
+      "description": "Develop the visual identity and prepare six advertising banners",
+      "owner": "Yoni",
+      "deadline": "2023-12-11"
+    },
+    {
+      "description": "Prepare a comparative analysis of the two external advertising agencies and send it to the team",
+      "owner": "Yoni",
+      "deadline": "2023-12-10"
+    },
+    {
+      "description": "Create an automated dashboard to visualize campaign results",
+      "owner": "Yoni",
+      "deadline": "2023-12-18"
+    },
+    {
+      "description": "Review advertising materials and make a final decision regarding the external advertising agency",
+      "owner": "Team",
+      "deadline": "2023-12-14"
+    }
+  ]
+}

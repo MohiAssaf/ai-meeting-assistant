@@ -1,0 +1,54 @@
+{
+  "summary": "The team discussed progress on the automated document processing platform. User interface design is complete with three screens: home page, document upload, and processing dashboard. The core architecture is built using Python, FastAPI, and PostgreSQL. OCR accuracy for low-resolution documents is currently at 78%, below the target of 95%, prompting testing of image preprocessing with OpenCV. Processing time is currently 12 seconds per 5-page document and will be reduced to a maximum of 8 seconds. A progress indicator will be added to improve user experience. Security measures including encryption and role-based access control (administrator and standard user) are in place. Authentication methods (OAuth 2.0 and Microsoft Entra ID) are under consideration. The deployment date has been postponed to December 22nd. The next meeting is scheduled for December 12th to review test results and finalize authentication.",
+  "topics": [
+    "User interface design",
+    "Technical architecture (Python, FastAPI, PostgreSQL)",
+    "File format support (PDF, Word only initially)",
+    "OCR accuracy and image preprocessing",
+    "Processing time optimization",
+    "User roles and access control",
+    "Security and authentication methods",
+    "Deployment timeline adjustment"
+  ],
+  "decisions": [
+    "The first version of the platform will support only PDF and Word file formats, with Excel support to be added in a later stage.",
+    "Image preprocessing using OpenCV will be tested to improve OCR accuracy for low-resolution documents.",
+    "The average processing time per document will be reduced from 12 seconds to a maximum of -8 seconds.",
+    "A progress indicator will be added to the user interface to show processing status during document processing.",
+    "Two user roles—administrator and standard user—will be implemented for access control.",
+    "The deployment date is being rescheduled from December 15th to December 22nd due to OCR accuracy concerns.",
+    "The next technical meeting will be on December 12th at 11 a.m. to analyze test results and finalize the authentication method."
+  ],
+  "tasks": [
+    {
+      "description": "Update the user interface and remove the Excel upload option.",
+      "owner": "I",
+      "deadline": "2023-12-07"
+    },
+    {
+      "description": "Test image preprocessing using OpenCV on 50 test documents to improve OCR accuracy.",
+      "owner": "I",
+      "deadline": "2023-12-09"
+    },
+    {
+      "description": "Add the required API endpoint for the progress indicator.",
+      "owner": "I",
+      "deadline": "2023-12-10"
+    },
+    {
+      "description": "Integrate the progress indicator into the user interface.",
+      "owner": "I",
+      "deadline": "2023-12-11"
+    },
+    {
+      "description": "Hold a technical meeting to analyze test results and make a decision on authentication method.",
+      "owner": "I",
+      "deadline": "2023-12-12"
+    },
+    {
+      "description": "Deploy the platform after resolving OCR and performance issues.",
+      "owner": "I",
+      "deadline": "2023-12-22"
+    }
+  ]
+}

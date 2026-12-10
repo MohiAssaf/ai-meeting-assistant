@@ -1,0 +1,10 @@
+{
+  "tasks": [
+    {"description": "Prepare the target audience analysis", "owner": "Yulian", "deadline_day": 8},
+    {"description": "Compare the two advertising agency offers", "owner": "Yoni", "deadline_day": 10},
+    {"description": "Create the visual identity and six advertising banners", "owner": "Yoni", "deadline_day": 11},
+    {"description": "Build the automated results dashboard", "owner": "Yulian", "deadline_day": 18},
+    {"description": "Prepare a weekly report on the campaign indicators", "owner": "Yoni", "deadline_day": null}
+  ],
+  "key_numbers": [8, 10, 11, 14, 15, 18, 20, 21, 500, 2200, 2800, 3000, 6000, 12000, 15000]
+}

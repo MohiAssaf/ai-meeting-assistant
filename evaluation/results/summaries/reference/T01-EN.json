@@ -1,0 +1,32 @@
+{
+  "summary": "The presentation is nearly complete, with the final three slides and charts to be finished by Monday, December seventh. The technical documentation is 70% complete and will be finalized by Tuesday, December eighth. A budget of 2,500 euros has been approved, but a software supplier has not yet been selected. A supplier comparison and short analysis will be completed by Wednesday, December ninth. The next meeting is scheduled for Thursday, December tenth at 10 a.m. to review all deliverables.",
+  "topics": [
+    "Presentation progress",
+    "Technical documentation status",
+    "Budget approval",
+    "Software supplier selection",
+    "Next meeting scheduling"
+  ],
+  "decisions": [
+    "The team agrees to schedule the next meeting for Thursday, December tenth, at ten in the morning.",
+    "The team agrees to review the presentation, the technical documentation, and the suppliers' proposals during the next meeting.",
+    "The team agrees to compare offers from three software suppliers and prepare a short analysis by Wednesday, December ninth."
+  ],
+  "tasks": [
+    {
+      "description": "Finish the last three slides and add the charts to the presentation",
+      "owner": "Yoni",
+      "deadline": "2023-12-07"
+    },
+    {
+      "description": "Complete the remaining part of the technical documentation",
+      "owner": "Yoni",
+      "deadline": "2023-12-08"
+    },
+    {
+      "description": "Compare offers from three software suppliers and prepare a short analysis",
+      "owner": "Yoni",
+      "deadline": "2023-12-09"
+    }
+  ]
+}
