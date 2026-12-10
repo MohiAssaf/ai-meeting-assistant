@@ -1,0 +1,59 @@
+{
+  "summary": "The team discussed and agreed on key aspects of the new customer request management system, including category expansion, request reclassification, email notifications, load testing, licensing budget concerns, data migration, and deployment timeline. Key tasks were assigned with owners and deadlines, and decisions were made to prioritize core functionality and defer non-essential features to future phases.",
+  "topics": [
+    "Request categories expansion",
+    "Database and change history implementation",
+    "Load testing and performance requirements",
+    "Software licensing budget and enterprise discount",
+    "Email notifications (first phase)",
+    "Data migration from old system",
+    "User training schedule",
+    "Next meeting date"
+  ],
+  "decisions": [
+    "The customer request management system will have six categories: four original ones plus two new ones—technical support and complaints.",
+    "Users will be able to change the category of a request after creation, requiring a change history to be implemented.",
+    "Email notifications will be included in the first version of the system; Microsoft Teams integration will be deferred to a second phase.",
+    "The system will support up to 250 concurrent users for load testing, with a target average response time of under two seconds.",
+    "The migration of old customer requests will be deferred to a later stage; the IT department will provide data on the volume of requests from the last 12 months by December 10th.",
+    "The final deployment date remains January 4th, but it will be confirmed after successful testing and receipt of a new licensing quotation.",
+    "The next meeting will be scheduled for December 16th at 2:30 PM."
+  ],
+  "tasks": [
+    {
+      "description": "Update the database to support six request categories and allow category changes with a change history.",
+      "owner": "Oni",
+      "deadline": "2023-12-11"
+    },
+    {
+      "description": "Update the interface design to reflect the new request categories and functionality.",
+      "owner": "Oni",
+      "deadline": "2023-12-08"
+    },
+    {
+      "description": "Prepare three email notification templates for request status changes.",
+      "owner": "Oni",
+      "deadline": "2023-12-09"
+    },
+    {
+      "description": "Develop automation for email notifications using Power Automate.",
+      "owner": "Oni",
+      "deadline": "2023-12-15"
+    },
+    {
+      "description": "Prepare a user guide and a short demonstration video for user training.",
+      "owner": "Oni",
+      "deadline": "2023-12-18"
+    },
+    {
+      "description": "Request information from the IT department about the number of old customer requests (from the last 12 months).",
+      "owner": "Oni",
+      "deadline": "2023-12-10"
+    },
+    {
+      "description": "Contact the software supplier to request a new quotation and check for enterprise discount on an annual contract.",
+      "owner": "Oni",
+      "deadline": "2023-12-07"
+    }
+  ]
+}

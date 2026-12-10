@@ -1,0 +1,10 @@
+{
+  "tasks": [
+    {"description": "Confirm the final attendee list", "owner": "Yulian", "deadline_day": 9},
+    {"description": "Request quotations from two catering companies", "owner": "Yoni", "deadline_day": 10},
+    {"description": "Prepare the promotional materials", "owner": "Yoni", "deadline_day": 11},
+    {"description": "Send the customer invitations", "owner": "Yoni", "deadline_day": 14},
+    {"description": "Reserve the room, prepare the equipment and run the technical check", "owner": "Yulian", "deadline_day": 17}
+  ],
+  "key_numbers": [9, 10, 11, 14, 17, 18, 35, 450, 600]
+}

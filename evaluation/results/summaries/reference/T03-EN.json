@@ -1,0 +1,54 @@
+{
+  "summary": "The team has made progress on the automated document processing platform. The user interface design is complete, with three screens planned. The core architecture is built using Python, FastAPI, and PostgreSQL. Key technical challenges include OCR accuracy (currently at 78% for low-resolution documents, target is 95%) and processing time (currently 12 seconds, target is 8 seconds). A progress indicator will be added to improve user experience. Security measures including encryption and role-based access control will be implemented. The deployment is delayed to December 22. The next meeting on December 12 will focus on test results and authentication method selection.",
+  "topics": [
+    "User interface design",
+    "Technical architecture (Python, FastAPI, PostgreSQL)",
+    "File format support (PDF, Word, Excel)",
+    "OCR accuracy and image preprocessing",
+    "Processing time optimization",
+    "User roles and authentication",
+    "Security (encryption, access control)",
+    "Deployment timeline adjustment"
+  ],
+  "decisions": [
+    "The first version of the platform will support only PDF and Word file formats, with Excel support added in a later stage.",
+    "The OCR accuracy for low-resolution documents will be improved using image preprocessing with OpenCV, tested on 50 test documents.",
+    "The average processing time per document will be reduced from 12 seconds to a maximum of -8 seconds.",
+    "A progress indicator will be added to the user interface to show processing status.",
+    "Two user roles—administrator and standard user—will be implemented, with authentication method to be decided in the next meeting.",
+    "The deployment date is postponed from December 15 to December 22 to ensure stability and meet the 95% OCR accuracy target.",
+    "The next technical meeting will be on December 12 at 11:00 AM to analyze test results and finalize the authentication method."
+  ],
+  "tasks": [
+    {
+      "description": "Update the user interface and remove the Excel upload option.",
+      "owner": "Yoni",
+      "deadline": "2023-12-07"
+    },
+    {
+      "description": "Test image preprocessing using OpenCV on 50 test documents to improve OCR accuracy.",
+      "owner": "Yoni",
+      "deadline": "2023-12-09"
+    },
+    {
+      "description": "Add the required API endpoint for the progress indicator.",
+      "owner": "Yoni",
+      "deadline": "2023-12-10"
+    },
+    {
+      "description": "Integrate the progress indicator into the user interface.",
+      "owner": "Yoni",
+      "deadline": "2023-12-11"
+    },
+    {
+      "description": "Hold a technical meeting to analyze test results and finalize authentication method.",
+      "owner": "Team",
+      "deadline": "2023-12-12"
+    },
+    {
+      "description": "Deploy the platform after resolving OCR and performance issues.",
+      "owner": "Yoni",
+      "deadline": "2023-12-22"
+    }
+  ]
+}

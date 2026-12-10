@@ -1,0 +1,51 @@
+{
+  "summary": "The team has assigned tasks for the upcoming product presentation on December 18th. Oni will prepare promotional materials and customer invitations, with materials ready by December 11th and invitations sent by December 14th. The final list of 35 potential attendees will be confirmed by December 9th. A catering budget of 450 euros is approved, with two catering companies to be contacted by December 10th. The technical equipment (projector, microphones, internet) will be managed by the assigned person, with a technical check scheduled for December 17th at 2 p.m. The room booking and equipment check will be handled by that person. Guest welcome will be deferred to the next meeting. The next meeting is set for December 11th at 9:30 a.m. to review progress and finalize catering decisions.",
+  "topics": [
+    "Presentation date and time",
+    "Promotional materials and invitations",
+    "Attendee list confirmation",
+    "Catering budget and vendor selection",
+    "Technical equipment and check",
+    "Guest welcome responsibility",
+    "Next meeting schedule"
+  ],
+  "decisions": [
+    "The presentation is scheduled for December 18th, starting at 11 a.m. in the main conference room.",
+    "The maximum budget for catering is set at 450 euros.",
+    "The technical check will be performed on December 17th at 2 p.m.",
+    "The next meeting will be on December 11th at 9:30 a.m. to review progress and finalize catering decisions.",
+    "The guest welcome responsibility will be left open until the next meeting."
+  ],
+  "tasks": [
+    {
+      "description": "Prepare promotional materials",
+      "owner": "Oni",
+      "deadline": "December 11th"
+    },
+    {
+      "description": "Send customer invitations",
+      "owner": "Oni",
+      "deadline": "December 14th"
+    },
+    {
+      "description": "Confirm the final list of potential attendees (35 customers)",
+      "owner": "Unknown",
+      "deadline": "December 9th"
+    },
+    {
+      "description": "Contact two catering companies and request quotations",
+      "owner": "Unknown",
+      "deadline": "December 10th"
+    },
+    {
+      "description": "Perform technical check (projector, microphones, internet connection)",
+      "owner": "Unknown",
+      "deadline": "December 17th"
+    },
+    {
+      "description": "Review progress of all tasks and make final decision on catering",
+      "owner": "Unknown",
+      "deadline": "December 11th"
+    }
+  ]
+}

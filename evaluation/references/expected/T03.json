@@ -1,0 +1,9 @@
+{
+  "tasks": [
+    {"description": "Update the user interface (PDF and Word only)", "owner": "Yoni", "deadline_day": 7},
+    {"description": "Test image preprocessing with OpenCV on 50 documents", "owner": "Yulian", "deadline_day": 9},
+    {"description": "Develop the API endpoint for the progress indicator", "owner": "Yulian", "deadline_day": 10},
+    {"description": "Integrate the progress indicator into the user interface", "owner": "Yoni", "deadline_day": 11}
+  ],
+  "key_numbers": [7, 9, 10, 11, 12, 15, 22, 50, 78, 95]
+}

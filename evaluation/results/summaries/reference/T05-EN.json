@@ -1,0 +1,63 @@
+{
+  "summary": "The team discussed and agreed on several key aspects of the new customer request management system. The system will have six categories (original four plus technical support and complaints), with the ability to change a request's category after creation, requiring a change history. The team decided to perform load testing with 250 concurrent users to ensure a system response time under two seconds. A licensing issue was identified—cost increased from €18 to €24 per user per month, exceeding the approved budget of €2,500/month. A request was made to negotiate an enterprise license by December 7. Email notifications for status changes will be implemented in the first version, with a plan to develop three templates by December 9 and automate via Power Automate by December 15. User training will be held on December 22. The migration of old requests is deferred until data volume is known. The deployment date remains tentative and will be confirmed after testing and licensing review. The next meeting is scheduled for December 16 at 2:00 PM.",
+  "topics": [
+    "System request categories (expanded to six)",
+    "Request category change capability and change history",
+    "Load testing with 250 concurrent users",
+    "Software licensing budget increase and enterprise license negotiation",
+    "Email notifications for status changes (first version)",
+    "User training date adjustment",
+    "Data migration of old customer requests (deferred)",
+    "Deployment date (tentative, to be confirmed)",
+    "Next meeting scheduling"
+  ],
+  "decisions": [
+    "Approve email notifications for status changes in the first version of the system; defer Microsoft Teams integration to the second phase.",
+    "Move user training from December 18 to December 22 at 10:00 AM.",
+    "Do not finalize the migration of old customer requests during this meeting; assign task to request data from IT department by December 10.",
+    "Set the deployment date as tentative, pending completion of load testing and receipt of a new licensing quotation; confirm final date after these steps.",
+    "Schedule the next meeting for December 16 at 2:00 PM."
+  ],
+  "tasks": [
+    {
+      "description": "Implement change history for request category updates",
+      "owner": "Yoni",
+      "deadline": "2023-12-11"
+    },
+    {
+      "description": "Update interface design",
+      "owner": "Unknown",
+      "deadline": "2023-12-08"
+    },
+    {
+      "description": "Prepare three email notification templates",
+      "owner": "Unknown",
+      "deadline": "2023-12-09"
+    },
+    {
+      "description": "Develop automation for email notifications using Power Automate",
+      "owner": "Unknown",
+      "deadline": "2023-12-15"
+    },
+    {
+      "description": "Prepare user guide and short demonstration video",
+      "owner": "Unknown",
+      "deadline": "2023-12-18"
+    },
+    {
+      "description": "Request information about the number of old customer requests from the IT department",
+      "owner": "Yoni",
+      "deadline": "2023-12-10"
+    },
+    {
+      "description": "Contact supplier to request enterprise license and annual contract discount",
+      "owner": "Yoni",
+      "deadline": "2023-12-07"
+    },
+    {
+      "description": "Perform load testing with 250 concurrent users",
+      "owner": "Peter (tentative, no assignment due to vacation)",
+      "deadline": "2023-12-14"
+    }
+  ]
+}
