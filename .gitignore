@@ -123,6 +123,7 @@ checkpoints/
 # ------------------------------------------------------------
 
 recordings/
+!evaluation/recordings/
 data/raw/
 data/processed/
 outputs/
