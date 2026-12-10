@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      # Lets the container reach Ollama on the host (needed on Linux).
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Keeps the downloaded Whisper model between restarts.
+      - whisper-models:/root/.cache/huggingface
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  whisper-models:

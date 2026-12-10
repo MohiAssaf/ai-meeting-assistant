@@ -30,18 +30,39 @@ audio file ─► Whisper (speech-to-text) ─► transcript ─► local LLM �
 
 ## Requirements
 
-- **Python 3.10+** (developed with 3.14)
-- **Node.js 22**
 - **[Ollama](https://ollama.com/download)**
+- **[Docker](https://docs.docker.com/get-docker/)**, or **Python 3.10+** and
+  **Node.js 22** to run without Docker
 - About **8 GB of free RAM** and **4 GB of disk space** for the two models
 
 The models are downloaded **once**; after that the app works offline:
 
-- **qwen3:4b-instruct** (~2.5 GB): downloaded with `ollama pull` (step 1 below)
+- **qwen3:4b-instruct** (~2.5 GB): downloaded with `ollama pull`
 - **Whisper small** (~0.5 GB): downloaded automatically on the first
   transcription
 
-## Setup and run
+## Quick start with Docker
+
+1. Install Ollama, start it, and download the model:
+
+   ```bash
+   ollama pull qwen3:4b-instruct
+   ```
+
+2. From the repository root, start the app:
+
+   ```bash
+   docker compose up --build
+   ```
+
+3. Open **http://localhost:8080**.
+
+Ollama stays on the host, so it can use the GPU; the containers reach it at
+`host.docker.internal`. On **Linux**, Ollama only listens on localhost by
+default: start it with `OLLAMA_HOST=0.0.0.0 ollama serve` so the container can
+reach it. Stop the app with `docker compose down`.
+
+## Setup without Docker (for development)
 
 Run each part in its own terminal, starting from the repository root.
 
@@ -139,6 +160,7 @@ backend/      FastAPI service: upload, transcription, LLM analysis
 frontend/     React application
 evaluation/   test data, evaluation scripts, results, test plan, error analysis
 docs/         coursework documentation
+docker-compose.yml   runs backend + frontend in Docker
 ```
 
 ## Limitations
