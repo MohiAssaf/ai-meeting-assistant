@@ -187,8 +187,7 @@ function App() {
 
           <p className="privacy-note">
             <Icon name="lock" size={15} />
-            Runs locally: the audio never leaves this computer. Longer recordings can take a few
-            minutes.
+            Longer recordings can take a few minutes.
           </p>
         </aside>
 

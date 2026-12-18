@@ -605,14 +605,6 @@ h3 {
   border-top: 1px solid var(--border);
 }
 
-.task-check {
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
-  border: 2px solid var(--border);
-  border-radius: 5px;
-}
 
 .task-body {
   min-width: 0;

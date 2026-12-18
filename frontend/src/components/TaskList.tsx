@@ -17,7 +17,7 @@ function TaskList({ tasks }: TaskListProps) {
       {visibleTasks.map((task, index) => (
         // Tasks never reorder, so the index is a safe key.
         <li key={index} className="task" style={{ animationDelay: `${index * 60}ms` }}>
-          <span className="task-check" aria-hidden="true" />
+
           <div className="task-body">
             <p className="task-text">{task.description}</p>
             <div className="task-meta">
